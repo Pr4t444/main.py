@@ -1,0 +1,84 @@
+# 🌎 DICAS ECOLÓGICAS
+@bot.command()
+async def dicas(ctx):
+    dicas_eco = [
+        "🌳 Plante árvores e cuide das plantas.",
+        "💡 Apague as luzes quando sair de um cômodo.",
+        "🛍️ Utilize sacolas reutilizáveis.",
+        "♻️ Separe o lixo reciclável do lixo comum.",
+        "🚿 Evite banhos muito demorados.",
+        "🍎 Evite desperdiçar alimentos!",
+        "💧 Feche a torneira enquanto escova os dentes."
+    ]
+
+    await ctx.send(
+        f"🌎 **Dica Ecológica:**\n{random.choice(dicas_eco)}"
+    )
+
+
+# 💧 ECONOMIA DE ÁGUA E ENERGIA
+@bot.command()
+async def economia(ctx):
+    dicas = [
+        "💧 **Água:** Feche a torneira enquanto escova os dentes.",
+        "🚿 **Água:** Reduza o tempo no banho para economizar água.",
+        "🔌 **Energia:** Desligue aparelhos quando não estiver usando.",
+        "💡 **Energia:** Troque lâmpadas antigas por modelos de LED."
+    ]
+
+    await ctx.send(
+        f"💡 **Dica de Economia:**\n{random.choice(dicas)}"
+    )
+
+
+# 🌿 GUIA DE HORTA
+@bot.command()
+async def horta(ctx, planta: str = None):
+    guia_horta = {
+        "manjericao": "🌿 **Manjericão:** Precisa de pelo menos 4h de sol direto por dia. Regue quando a terra estiver seca.",
+        "alface": "🥬 **Alface:** Gosta de sol da manhã e solo úmido, mas não encharcado.",
+        "cebolinha": "🌱 **Cebolinha:** Corte as folhas com tesoura para estimular novos crescimentos.",
+        "tomate": "🍅 **Tomate Cereja:** Precisa de bastante sol e um vaso fundo."
+    }
+
+    if planta and planta.lower() in guia_horta:
+        await ctx.send(guia_horta[planta.lower()])
+    else:
+        await ctx.send(
+            "🌿 **Guia HortaBot:** Escolha uma planta:\n"
+            "`$horta manjericao` | `$horta alface` | "
+            "`$horta cebolinha` | `$horta tomate`"
+        )
+
+
+# 🗑️ TEMPO DE DECOMPOSIÇÃO
+@bot.command()
+async def decomposicao(ctx, material: str = None):
+    tempos = {
+        "papel": "📄 **Papel:** De 3 a 6 meses.",
+        "chiclete": "🍬 **Chiclete:** Cerca de 5 anos.",
+        "lata": "🥫 **Lata de Alumínio:** Mais de 200 anos.",
+        "plastico": "🥤 **Plástico:** Pode levar centenas de anos.",
+        "vidro": "🍾 **Vidro:** Tempo indeterminado.",
+        "garrafa": "🧴 **Garrafa PET:** Centenas de anos.",
+        "casca": "🍌 **Casca de banana:** Algumas semanas.",
+        "sacola": "🛍️ **Sacola plástica:** Décadas a centenas de anos."
+    }
+
+    if material and material.lower() in tempos:
+        await ctx.send(
+            f"♻️ **Tempo de Decomposição:**\n{tempos[material.lower()]}"
+        )
+    else:
+        await ctx.send(
+            "🌍 **Consulta de Decomposição:**\n"
+            "Escolha um material:\n"
+            "`$decomposicao papel` | `$decomposicao chiclete` | "
+            "`$decomposicao lata` | `$decomposicao plastico` | "
+            "`$decomposicao vidro` | `$decomposicao garrafa` | "
+            "`$decomposicao casca` | `$decomposicao sacola`"
+        )
+
+
+# 🌱 INICIAR O ECOLIFE
+bot.run("token_aqui_agora")
